@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Security Q&amp;A Quiz · 李希杰 s25101330</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="logo">🔒</span><span>← Back to Information Security</span></a>
+  <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="knob">☀</span></button>
+</header>
+
+<div class="quiz-wrap">
+  <div class="quiz-head">
+    <span class="eyebrow">Question &amp; Answer</span>
+    <h1>Information Security Quiz</h1>
+    <p style="color:var(--muted);margin:0">15 multiple-choice questions based on the abstract and the presentation. Choose one answer for each.</p>
+    <div class="progress" aria-hidden="true"><div id="bar"></div></div>
+    <small style="color:var(--muted)"><span id="answered">0</span> / 15 answered</small>
+  </div>
+
+  <form id="quiz"></form>
+
+  <div class="quiz-actions">
+    <button class="btn" id="submit" type="button">Check my answers</button>
+    <button class="btn ghost" id="retry" type="button">Try again</button>
+  </div>
+
+  <div class="card result" id="result" style="margin-top:24px" aria-live="polite">
+    <div class="score-big" id="score"></div>
+    <p id="verdict" style="font-size:18px;margin:6px 0 0"></p>
+  </div>
+</div>
+
+<footer>© 2026 李希杰 · s25101330 · <a href="index.html">Back to the main page</a></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const Q = [
+  {"q": "What is the best description of information security?", "o": ["Making computers run faster", "Hiding all information from everyone", "Protecting information and the systems that handle it from unauthorized access, change and disruption", "Installing one antivirus program"], "a": 2, "e": "It covers information and systems, and protects against unauthorized access, change and disruption."},
+  {"q": "What does the CIA triad stand for?", "o": ["Control, Inspection, Authentication", "Confidentiality, Integrity, Availability", "Confidentiality, Identity, Authorization", "Cryptography, Internet, Access"], "a": 1, "e": "These are the three goals of information security."},
+  {"q": "A student secretly changes a grade in the school database. Which goal is broken first of all?", "o": ["Integrity", "Availability", "Confidentiality", "Usability"], "a": 0, "e": "Integrity means information is accurate and has not been altered without permission."},
+  {"q": "Ransomware locks a hospital’s files so staff cannot open them. Which goal is mainly broken?", "o": ["Integrity", "Availability", "Confidentiality", "Authentication"], "a": 1, "e": "Availability means information can be used when it is needed."},
+  {"q": "Who introduced public-key cryptography in a 1976 paper?", "o": ["Saltzer and Schroeder", "Diffie and Hellman", "Claude Shannon", "Adams and Sasse"], "a": 1, "e": "Shannon wrote about secrecy in 1949; Saltzer and Schroeder wrote design principles in 1975."},
+  {"q": "In public-key encryption, which key unlocks (decrypts) the message?", "o": ["The receiver’s private key", "The receiver’s public key", "The sender’s public key", "One key that everybody shares"], "a": 0, "e": "Anyone can lock with the public key, but only the owner’s private key can unlock."},
+  {"q": "One character of a message was changed. What happened to its SHA-256 fingerprint?", "o": ["Nothing changed", "Exactly one bit changed", "125 of the 256 bits changed", "The fingerprint became one character longer"], "a": 2, "e": "This is the avalanche effect. It makes tampering easy to notice."},
+  {"q": "At the assumed 10 billion guesses per second, how long do 8 random lowercase letters last?", "o": ["About 7.7 days", "About 10 years", "About 21 seconds", "About 1.7 million years"], "a": 2, "e": "8 mixed characters last about 7.7 days, and 12 mixed characters about 1.7 million years."},
+  {"q": "What are the four stages of the risk management cycle in the model?", "o": ["Prevent, Detect, Respond, Recover", "Plan, Buy, Install, Forget", "Encrypt, Send, Receive, Decrypt", "Identify, Assess, Treat, Monitor"], "a": 3, "e": "Prevent, Detect, Respond and Recover describe the layers. The risk cycle is Identify, Assess, Treat, Monitor."},
+  {"q": "How is the risk score calculated?", "o": ["Likelihood × Impact", "Cost ÷ Time", "Threats + Passwords", "Impact − Likelihood"], "a": 0, "e": "Each is rated from 1 to 5, so the largest possible score is 25."},
+  {"q": "In the first simulation, what share of attacks passed all four independent layers?", "o": ["About 4%", "About 10%", "About 20%", "About 0.4%"], "a": 3, "e": "About 20% passed the email filter alone, but only about 0.4% passed all four layers."},
+  {"q": "What happened when 5% of the simulated attacks used a shared weakness?", "o": ["Nothing changed", "The breach rate fell to zero", "The breach rate became roughly three times higher", "Every attack succeeded"], "a": 2, "e": "It rose from about 0.4% to about 1.3%. Layers help most when they are independent."},
+  {"q": "Before the training, was the difference between the two simulated groups statistically significant?", "o": ["No, p = .108", "Yes, p &lt; .001", "Yes, p = .004", "No, p = .50"], "a": 0, "e": "p = .108 is larger than .05. After training the difference was significant (p &lt; .001)."},
+  {"q": "The trained group averaged 15.0 out of 20. What does this suggest?", "o": ["Training is useless", "Training helps, but it cannot be the only defense", "Trained people never make mistakes", "Technology is no longer needed"], "a": 1, "e": "They still missed about five messages in twenty. (The data were simulated.)"},
+  {"q": "What does the padlock icon in a browser tell you?", "o": ["The owner of the site is honest", "The site has no viruses", "The government approved the site", "The connection is encrypted"], "a": 3, "e": "A criminal’s website can also use an encrypted connection."}
+];
+
+const form = document.getElementById('quiz');
+const L = 'ABCD';
+Q.forEach((item, i) => {
+  const div = document.createElement('div');
+  div.className = 'card q'; div.id = 'q' + i;
+  div.innerHTML = `<h3><span class="qn">${i + 1}</span><span>${item.q}</span></h3>` +
+    item.o.map((t, k) => `<label class="opt"><input type="radio" name="q${i}" value="${k}"><b>${L[k]}.</b> <span>${t}</span></label>`).join('') +
+    `<div class="explain">💡 ${item.e}</div>`;
+  form.appendChild(div);
+});
+
+function progress() {
+  const n = Q.filter((_, i) => form.querySelector(`input[name=q${i}]:checked`)).length;
+  document.getElementById('answered').textContent = n;
+  document.getElementById('bar').style.width = (n / Q.length * 100) + '%';
+  return n;
+}
+form.addEventListener('change', progress);
+
+let toastTimer;
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800); }
+
+document.getElementById('submit').addEventListener('click', () => {
+  const n = progress();
+  if (n < Q.length) {
+    toast(`Please answer all questions (${Q.length - n} left).`);
+    const first = Q.findIndex((_, i) => !form.querySelector(`input[name=q${i}]:checked`));
+    document.getElementById('q' + first).scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  let score = 0;
+  Q.forEach((item, i) => {
+    const box = document.getElementById('q' + i); box.classList.add('graded');
+    const chosen = +form.querySelector(`input[name=q${i}]:checked`).value;
+    box.querySelectorAll('.opt').forEach((lab, k) => {
+      lab.classList.toggle('correct', k === item.a);
+      lab.classList.toggle('wrong', k === chosen && k !== item.a);
+    });
+    box.querySelectorAll('input').forEach(inp => inp.disabled = true);
+    if (chosen === item.a) score++;
+  });
+  const pct = Math.round(score / Q.length * 100);
+  document.getElementById('score').textContent = `${score} / ${Q.length}`;
+  document.getElementById('verdict').textContent =
+    pct === 100 ? '🏆 Perfect score! Access granted.' :
+    pct >= 80 ? `🎉 Excellent — ${pct}%. Your defenses are strong!` :
+    pct >= 60 ? `👍 Good job — ${pct}%. Review the explanations to improve.` :
+    `📚 ${pct}%. Read the abstract and slides again, then retry!`;
+  const r = document.getElementById('result'); r.classList.add('show');
+  r.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+document.getElementById('retry').addEventListener('click', () => {
+  form.reset();
+  document.querySelectorAll('.q').forEach(b => { b.classList.remove('graded'); b.querySelectorAll('.opt').forEach(l => l.classList.remove('correct', 'wrong')); b.querySelectorAll('input').forEach(i => i.disabled = false); });
+  document.getElementById('result').classList.remove('show');
+  progress(); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

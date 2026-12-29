@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>INFORMATION SECURITY · 李希杰 s25101330</title>
+<meta name="description" content="Information Security: Protecting Data in a Connected World. A research summary by 李希杰 (s25101330).">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="logo">🔒</span><span>Information Security</span></a>
+  <button class="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="knob">☀</span></button>
+</header>
+
+<div class="layout" id="top">
+
+  <!-- ================= LEFT RAIL: easter eggs ================= -->
+  <aside class="rail left" aria-label="Security playground (left)">
+    <div class="card egg">
+      <h3>🔑 Password Lab</h3>
+      <p class="hint">Invent a password and see how long guessing would take. Don't type a real one!</p>
+      <input class="field" id="pw" type="text" maxlength="40" placeholder="e.g. sunflower42" aria-label="Invented password to test" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="meter" aria-hidden="true"><div id="pwBar"></div></div>
+      <div class="fact" id="pwOut" aria-live="polite">Nothing leaves this page.</div>
+      <button class="btn" id="pwGen" type="button">Random 6 words</button>
+    </div>
+    <div class="card egg">
+      <h3>🎣 Phish or Legit?</h3>
+      <p class="hint">Would you trust this message?</p>
+      <div class="fact mail-box" id="mail"></div>
+      <div class="btn-row">
+        <button class="btn" id="saysPhish" type="button">Phish</button>
+        <button class="btn ghost" id="saysLegit" type="button">Legit</button>
+      </div>
+      <div class="mini-stats" style="margin-top:12px" aria-live="polite">Score: <b id="mailScore">0 / 0</b></div>
+    </div>
+    <div class="card egg">
+      <img class="gif" src="assets/gifs/firewall.gif" alt="Animated firewall letting good packets pass and bouncing bad ones back" width="160" height="160">
+      <p class="hint" style="margin:0">A firewall checks every packet</p>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <section class="hero">
+      <div class="avatar" title="李希杰">
+        <img src="assets/profile.jpg" alt="Profile photo of 李希杰" width="160" height="160">
+      </div>
+      <span class="eyebrow">Research Topic</span>
+      <h1 class="big-title" id="bigTitle" aria-label="INFORMATION SECURITY"></h1>
+      <p class="tagline">Protecting Data in a Connected World</p>
+      <div class="card id-card">
+        <span class="name" lang="zh">李希杰</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="sid">🪪 s25101330</span>
+        <!-- ▼ EMAIL (optional): delete the arrows around the next two lines and put your address in both places
+        <span class="dot" aria-hidden="true"></span>
+        <a class="mail" href="mailto:YOUR_EMAIL">✉️ YOUR_EMAIL</a>
+        -->
+      </div>
+    </section>
+
+    <section class="card abstract" aria-labelledby="abs-h">
+      <h2 class="section-title" id="abs-h"><span class="ico">🛡️</span>Abstract</h2>
+      <p><span class="hl">Information security</span> is the practice of protecting information and the systems that handle it from unauthorized access, change, and disruption. This paper reviews the foundations of the field: its historical development, the <span class="hl">CIA triad</span> of confidentiality, integrity, and availability, the role of <span class="hl">cryptography</span>, and the human side of security. It then presents a <span class="hl">layered defense model</span> that combines people, processes, and technology with a four-stage <span class="hl">risk management cycle</span> (Identify, Assess, Treat, Monitor), and applies the model to a hypothetical campus information system. Two simulated examples illustrate how the model works. In the first, 100,000 simulated attacks met four independent layers of defense, and <span class="hl">only about 0.4%</span> passed all of them; when a <span class="hl">shared weakness</span> affected 5% of attacks, the breach rate rose to about 1.3%, roughly three times higher. In the second, 60 simulated students judged suspicious messages before and after a study period. The trained group scored higher than the untrained group afterward (15.0 vs. 11.6 out of 20, p &lt; .001), although the groups had not differed significantly beforehand (p = .108). These results come from <span class="hl">simulated data</span> and demonstrate method, not real-world findings. The paper concludes that no single control is enough: security is a <span class="hl">continuous process</span> that depends on independent layers, careful risk decisions, and informed people.</p>
+      <div class="chips" aria-label="Keywords">
+        <span class="chip">Information security</span><span class="chip">CIA triad</span><span class="chip">Cryptography</span>
+        <span class="chip">Risk management</span><span class="chip">Defense in depth</span><span class="chip">Security awareness</span>
+      </div>
+    </section>
+
+    <h2 class="section-title links-title" style="justify-content:center"><span class="ico">🔗</span>Resources</h2>
+    <nav class="links" aria-label="Project resources">
+      <a class="link-card" href="docs/Information_Security_Full_Paper.pdf" target="_blank" rel="noopener">
+        <span class="num">01</span><span class="lc-icon">📄</span>
+        <span class="lc-title">Full Paper</span><span class="lc-sub">Read the complete research paper (PDF)</span>
+      </a>
+      <!-- ▼ VIDEO: paste your video link between the quotes of data-video, e.g. data-video="https://youtu.be/xxxx" -->
+      <a class="link-card" id="videoLink" href="#" data-video="https://youtu.be/WrsPDjyV5xQ?si=_ho4sAsxwbh03sWh" target="_blank" rel="noopener">
+        <span class="num">02</span><span class="lc-icon">🎬</span>
+        <span class="lc-title">Video Report</span><span class="lc-sub">My presentation of the slides</span>
+        <span class="badge" id="videoBadge">Coming soon</span>
+      </a>
+      <a class="link-card" href="docs/Information_Security_Summary.pptx" download>
+        <span class="num">03</span><span class="lc-icon">📊</span>
+        <span class="lc-title">Presentation</span><span class="lc-sub">Summary slides (PowerPoint)</span>
+      </a>
+      <a class="link-card" href="quiz.html">
+        <span class="num">04</span><span class="lc-icon">❓</span>
+        <span class="lc-title">Q &amp; A Quiz</span><span class="lc-sub">15 multiple-choice questions</span>
+      </a>
+      <!-- ▼ WEBSITE: once the site is online you may put its address in SITE_URL at the bottom of this file -->
+      <a class="link-card" id="siteLink" href="./">
+        <span class="num">05</span><span class="lc-icon">🌐</span>
+        <span class="lc-title">Website Link</span><span class="lc-sub">Copy the link to this site</span>
+      </a>
+    </nav>
+
+    <div class="rails-wrap" id="railsWrap"></div>
+  </main>
+
+  <!-- ================= RIGHT RAIL: easter eggs ================= -->
+  <aside class="rail right" aria-label="Security playground (right)">
+    <div class="card egg">
+      <h3>🏛️ Caesar Cipher</h3>
+      <p class="hint">Type a message and slide the key. This is how Julius Caesar hid his letters.</p>
+      <input class="field" id="cz" type="text" maxlength="40" value="Meet me at noon" aria-label="Message to encrypt" autocomplete="off" spellcheck="false">
+      <input class="slider" id="czKey" type="range" min="0" max="25" value="3" aria-label="Key: how many letters to shift">
+      <div class="mini-stats" style="margin:2px 0 8px">Key: <b id="czK">3</b> of only 25 useful keys</div>
+      <div class="fact mono" id="czOut" aria-live="polite"></div>
+      <button class="btn" id="czCrack" type="button">Try every key</button>
+    </div>
+    <div class="card egg">
+      <img class="gif" src="assets/gifs/cipher.gif" alt="The word SECRET turning into ciphertext letter by letter" width="160" height="160">
+      <h3>💡 Did you know?</h3>
+      <div class="fact" id="fact" aria-live="polite">Click for a random security fact.</div>
+      <button class="btn" id="factBtn" type="button">Random fact</button>
+    </div>
+    <div class="card egg">
+      <img class="gif" src="assets/gifs/padlock.gif" alt="A padlock closing" width="160" height="160">
+      <p class="hint" style="margin:0">Lock your screen when you leave</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  © 2026 李希杰 · s25101330 · Information Security research website<br>
+  <span title="Secret!">Psst… click the big title 5 times, or type <kbd>cipher</kbd> anywhere.</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- settings ---------- */
+const SITE_URL = "";   // ← optional: put your published website address here, e.g. "https://yourname.github.io/information-security/"
+
+/* ---------- helpers ---------- */
+const $ = (s) => document.querySelector(s);
+let toastTimer;
+function toast(msg, ms = 2600) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), ms);
+}
+function confetti(n = 60) {
+  const sym = ['🔒', '🔑', '0', '1', '#', '🛡️', '*', 'C', 'I', 'A'];
+  const cols = ['#4a2c17', '#8b5a2b', '#c49a6c', '#d99a2b', '#b5542f'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'confetti'; s.textContent = sym[i % sym.length];
+    s.style.left = Math.random() * 100 + 'vw'; s.style.color = cols[i % cols.length];
+    s.style.fontSize = 14 + Math.random() * 22 + 'px';
+    s.style.animationDuration = 2.2 + Math.random() * 2.2 + 's'; s.style.animationDelay = Math.random() * .6 + 's';
+    document.body.appendChild(s); setTimeout(() => s.remove(), 5200);
+  }
+}
+
+/* ---------- big title: two lines of letters + secret clicks ---------- */
+const title = $('#bigTitle');
+['INFORMATION', 'SECURITY'].forEach((word, w) => {
+  const line = document.createElement('div'); line.setAttribute('aria-hidden', 'true');
+  word.split('').forEach((ch, i) => {
+    const s = document.createElement('span'); s.textContent = ch;
+    s.style.animationDelay = (w * 5 + i) * 0.05 + 's'; line.appendChild(s);
+  });
+  title.appendChild(line);
+});
+let clicks = 0, clickTimer;
+title.addEventListener('click', () => {
+  clicks++; clearTimeout(clickTimer); clickTimer = setTimeout(() => clicks = 0, 1500);
+  if (clicks >= 5) { clicks = 0; confetti(); toast('🎉 Access granted! Five tries worked here. A well-protected login would slow you down after a few.', 4500); }
+});
+
+/* ---------- typed secret word ---------- */
+let typed = '';
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea') || e.key.length !== 1) return;
+  typed = (typed + e.key.toLowerCase()).slice(-6);
+  if (typed === 'cipher') { typed = ''; confetti(80); toast('🔐 FLSKHU unlocked! That is "cipher" with every letter shifted by 3.', 4500); }
+});
+
+/* ---------- password lab (runs only in this page; nothing is sent or saved) ---------- */
+const COMMON = ['password', 'qwerty', '123456', '111111', 'abc123', 'iloveyou', 'admin', 'letmein', 'welcome', 'dragon', 'monkey', 'football', 'sunshine', 'princess'];
+const WORDS = 'amber anchor apple autumn bamboo basket beacon bridge butter candle canyon carpet cedar cherry circle clover cobalt copper cotton desert dragon eagle ember falcon feather forest garden ginger glacier hammer harbor hazel island jacket jungle kettle ladder lantern lemon magnet maple marble meadow mirror mitten needle ocean olive orbit panda pebble pepper pillow planet pocket quartz rabbit ribbon river rocket saddle salmon shadow silver spider spiral sugar summer sunset temple thunder ticket timber tulip tunnel turtle velvet violet walnut whistle willow window winter wizard yellow'.split(' ');
+function human(sec) {
+  const y = sec / 31557600;
+  if (sec < 1) return 'less than a second'; if (sec < 60) return Math.round(sec) + ' seconds'; if (sec < 3600) return Math.round(sec / 60) + ' minutes';
+  if (sec < 86400) return Math.round(sec / 3600) + ' hours'; if (y < 1) return Math.round(sec / 86400) + ' days';
+  if (y < 1e3) return Math.round(y) + ' years'; if (y < 1e6) return Math.round(y / 1e3) + ' thousand years';
+  if (y < 1e9) return Math.round(y / 1e6) + ' million years'; return 'over a billion years';
+}
+function showPw(bits, note) {
+  $('#pwBar').style.width = Math.min(100, bits / 80 * 100) + '%';
+  $('#pwBar').style.background = bits < 45 ? 'var(--bad)' : bits < 65 ? '#d99a2b' : 'var(--good)';
+  $('#pwOut').textContent = note;
+}
+$('#pw').addEventListener('input', (e) => {
+  const v = e.target.value;
+  if (!v) return showPw(0, 'Nothing leaves this page.');
+  if (COMMON.some((c) => v.toLowerCase().includes(c))) return showPw(6, '⚠️ Contains a very common password. Attackers try these first, so it falls almost at once.');
+  let n = 0; if (/[a-z]/.test(v)) n += 26; if (/[A-Z]/.test(v)) n += 26; if (/[0-9]/.test(v)) n += 10; if (/[^a-zA-Z0-9]/.test(v)) n += 33;
+  const bits = [...v].length * Math.log2(n);
+  showPw(bits, `At most ${bits.toFixed(0)} bits: ${human(2 ** bits / 1e10)} to try everything at 10 billion guesses/s. Real words and dates fall much faster.`);
+});
+$('#pwGen').addEventListener('click', () => {
+  const r = crypto.getRandomValues(new Uint32Array(6));
+  $('#pw').value = [...r].map((x) => WORDS[x % WORDS.length]).join('-');
+  const bits = 6 * Math.log2(7776);
+  showPw(bits, `Six random words from a full 7,776-word list give ${bits.toFixed(0)} bits: about ${human(2 ** bits / 1e10)}. (This demo list is shorter, so don't use this one.)`);
+});
+
+/* ---------- phish or legit ---------- */
+const MAILS = [
+  ['From: IT Support <help@campus-login.example.net>\n"Your mailbox closes in 1 hour. Confirm your password now."', 1, 'Urgency plus a request for your password. Real IT staff never need it.'],
+  ['From: Library\n"Your book is due on Friday. Renew it in the library app or at the desk."', 0, 'No link, no threat, no request for secrets. You can check it yourself in the app.'],
+  ['From: A friend\n"I lost my phone, this is my new number. Can you send me 500 right now?"', 1, 'A new number plus urgent money. Call the friend on the old number first.'],
+  ['From: Course teacher, in the class platform\n"Slides for week 6 are uploaded under Materials."', 0, 'It is inside the usual platform and asks for nothing sensitive.'],
+  ['From: Prize Center\n"You won a new phone! Pay a small delivery fee to receive it."', 1, 'You cannot win a contest you never entered. The "fee" is there to steal card details.'],
+  ['Text message\n"Your login code is 482910. We will never ask you for this code."\n(You were just logging in.)', 0, 'You asked for the code by logging in. If you were not logging in, change your password.'],
+  ['Phone call\n"This is your bank. Please read me the code we just sent you."', 1, 'A bank never asks for your login code. Hang up and call the official number.'],
+];
+let mi = 0, right = 0, seen = 0, locked = false;
+function showMail() { $('#mail').textContent = MAILS[mi][0]; locked = false; }
+function answer(p) {
+  if (locked) return; locked = true;
+  const [, a, why] = MAILS[mi], ok = p === a; seen++; if (ok) right++;
+  $('#mailScore').textContent = `${right} / ${seen}`;
+  $('#mail').textContent = (ok ? '✅ Correct: ' : '❌ Not quite: ') + (a ? 'phish. ' : 'legit. ') + why;
+  mi = (mi + 1) % MAILS.length;
+  if (seen % MAILS.length === 0 && right === seen) { confetti(50); toast('🏆 No phish can hook you!'); }
+  setTimeout(showMail, 4200);
+}
+$('#saysPhish').addEventListener('click', () => answer(1));
+$('#saysLegit').addEventListener('click', () => answer(0));
+showMail();
+
+/* ---------- Caesar cipher ---------- */
+const shift = (t, k) => t.replace(/[a-z]/gi, (c) => { const b = c <= 'Z' ? 65 : 97; return String.fromCharCode((c.charCodeAt(0) - b + k) % 26 + b); });
+let cracking = null;
+function stopCrack() { clearInterval(cracking); cracking = null; }
+function caesar() { stopCrack(); const k = +$('#czKey').value; $('#czK').textContent = k; $('#czOut').textContent = shift($('#cz').value, k) || '…'; }
+$('#cz').addEventListener('input', caesar); $('#czKey').addEventListener('input', caesar);
+$('#czCrack').addEventListener('click', () => {
+  caesar(); const secret = $('#czOut').textContent, k = +$('#czKey').value; let g = 0;
+  cracking = setInterval(() => {
+    $('#czOut').textContent = `key ${g}: ${shift(secret, (26 - g) % 26)}`;
+    if (g === k) { stopCrack(); toast(`🔓 Cracked with key ${k}! A 25-key cipher is broken in moments. AES has at least 2¹²⁸ keys.`, 4500); }
+    g++;
+  }, 130);
+});
+caesar();
+
+/* ---------- random facts ---------- */
+const FACTS = [
+  'The CIA triad has nothing to do with spies: it stands for Confidentiality, Integrity and Availability.',
+  'The Morris worm of November 1988 was one of the first programs to spread widely across the early internet.',
+  'Claude Shannon proved in 1949 that perfect secrecy needs a random key, used only once, at least as long as the message.',
+  'Changing one character of a message changes about half of the 256 bits in its SHA-256 fingerprint.',
+  'WannaCry (May 2017) used a weakness for which an update had been available for about two months.',
+  'NIST guidance advises against forcing people to change passwords on a schedule without a reason.',
+  'The padlock in a browser means the connection is encrypted. It does not prove the owner is honest.',
+  'Public-key cryptography was published by Whitfield Diffie and Martin Hellman in 1976.',
+  'RSA is named after its inventors: Rivest, Shamir and Adleman.',
+  'In a 2006 experiment, good phishing websites deceived 90% of the participants.',
+  '"Least privilege" means giving each person only the access they need. It was described by Saltzer and Schroeder in 1975.',
+  'A backup that is always connected can be locked by ransomware too. Keep one copy offline.',
+];
+let lastFact = -1;
+$('#factBtn').addEventListener('click', () => {
+  let i; do { i = Math.floor(Math.random() * FACTS.length); } while (i === lastFact); lastFact = i;
+  const f = $('#fact'); f.style.opacity = 0; setTimeout(() => { f.textContent = FACTS[i]; f.style.opacity = 1; }, 200);
+});
+
+/* ---------- link 2: video ---------- */
+const vid = $('#videoLink');
+if (vid.dataset.video) { vid.href = vid.dataset.video; $('#videoBadge').remove(); }
+else vid.addEventListener('click', (e) => { e.preventDefault(); toast('🎬 The video report is coming soon!'); });
+
+/* ---------- link 5: website ---------- */
+const url = SITE_URL || location.href.split('#')[0];
+const site = $('#siteLink'); site.href = url;
+site.addEventListener('click', async (e) => {
+  e.preventDefault();
+  try { await navigator.clipboard.writeText(url); toast('🔗 Website link copied: ' + url, 3500); }
+  catch { toast('🌐 ' + url, 4000); }
+});
+
+/* ---------- move rails under the content on small screens ---------- */
+const wrap = $('#railsWrap'), left = document.querySelector('.rail.left'), rightRail = document.querySelector('.rail.right'), layout = document.querySelector('.layout');
+function placeRails() {
+  if (window.innerWidth < 1220) { if (left.parentElement !== wrap) { wrap.append(left, rightRail); wrap.style.marginTop = '28px'; } }
+  else if (left.parentElement !== layout) { layout.prepend(left); layout.append(rightRail); wrap.style.marginTop = '0'; }
+}
+placeRails(); addEventListener('resize', placeRails);
+</script>
+</body>
+</html>

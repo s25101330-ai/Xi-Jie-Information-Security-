@@ -1,0 +1,233 @@
+{
+ "pw": [
+  {
+   "label": "8 lowercase letters",
+   "n": 26,
+   "L": 8,
+   "bits": 37.603517745128734,
+   "space": 208827064576.0,
+   "fast": "21 seconds",
+   "slow": "241.7 days",
+   "log10sec": 1.3197867837665438
+  },
+  {
+   "label": "8 mixed characters",
+   "n": 95,
+   "L": 8,
+   "bits": 52.55884486664758,
+   "space": 6634204312890625.0,
+   "fast": "7.7 days",
+   "slow": "21 thousand years",
+   "log10sec": 5.821788842310782
+  },
+  {
+   "label": "12 lowercase letters",
+   "n": 26,
+   "L": 12,
+   "bits": 56.405276617693104,
+   "space": 9.542895666168218e+16,
+   "fast": "110.5 days",
+   "slow": "302 thousand years",
+   "log10sec": 6.979680175649816
+  },
+  {
+   "label": "12 mixed characters",
+   "n": 95,
+   "L": 12,
+   "bits": 78.83826729997138,
+   "space": 5.40360087662637e+23,
+   "fast": "1.7 million years",
+   "slow": "1,712 billion years",
+   "log10sec": 13.732683263466173
+  },
+  {
+   "label": "4 random words",
+   "n": 7776,
+   "L": 4,
+   "bits": 51.69925001442312,
+   "space": 3656158440062976.0,
+   "fast": "4.2 days",
+   "slow": "12 thousand years",
+   "log10sec": 5.563025007672873
+  },
+  {
+   "label": "6 random words",
+   "n": 7776,
+   "L": 6,
+   "bits": 77.54887502163469,
+   "space": 2.2107391972073336e+23,
+   "fast": "701 thousand years",
+   "slow": "701 billion years",
+   "log10sec": 13.344537511509309
+  }
+ ],
+ "hash": {
+  "m1": "Pay Alice 100 yuan",
+  "m2": "Pay Alice 900 yuan",
+  "h1": "11a4ee85e8fbcd3cac29ba3f9d5273be946ab60595a4d365652aceb483f0829d",
+  "h2": "2fd2b225cbb0d3f7d5e75fe9fea49196308ea5453166c7723c38b17f4cd6eacb",
+  "diff": 125,
+  "pct": 48.828125
+ },
+ "layers": {
+  "names": [
+   "Email filter",
+   "Trained user",
+   "Multi-factor login",
+   "Monitoring"
+  ],
+  "eff": [
+   0.8,
+   0.6,
+   0.9,
+   0.5
+  ],
+  "n": 100000,
+  "shared": 0.05,
+  "theory": [
+   0.19999999999999996,
+   0.07999999999999999,
+   0.007999999999999997,
+   0.003999999999999998
+  ],
+  "sim": [
+   0.19782,
+   0.08007,
+   0.00799,
+   0.00401
+  ],
+  "theory_dep": [
+   0.21999999999999995,
+   0.09699999999999999,
+   0.019149999999999997,
+   0.0124625
+  ],
+  "sim_dep": [
+   0.21771,
+   0.09722,
+   0.01942,
+   0.01294
+  ],
+  "ratio": 3.115625000000001
+ },
+ "study": {
+  "pre_t": {
+   "n": 30,
+   "mean": 12.233333333333333,
+   "sd": 2.555363977493473,
+   "min": 6.0,
+   "max": 16.0
+  },
+  "pre_c": {
+   "n": 30,
+   "mean": 11.133333333333333,
+   "sd": 2.6617771265198686,
+   "min": 6.0,
+   "max": 16.0
+  },
+  "post_t": {
+   "n": 30,
+   "mean": 14.966666666666667,
+   "sd": 2.6585364567660195,
+   "min": 9.0,
+   "max": 20.0
+  },
+  "post_c": {
+   "n": 30,
+   "mean": 11.6,
+   "sd": 2.2682212383731217,
+   "min": 8.0,
+   "max": 17.0
+  },
+  "pre": {
+   "diff": 1.0999999999999996,
+   "t": 1.6328466753160735,
+   "df": 58,
+   "p": 0.10791903315187301,
+   "d": 0.4215991986939534,
+   "lo": -0.24849723850129957,
+   "hi": 2.448497238501299
+  },
+  "post": {
+   "diff": 3.366666666666667,
+   "t": 5.2766210221850045,
+   "df": 58,
+   "p": 2.0458536425174613e-06,
+   "d": 1.3624176895446984,
+   "lo": 2.089501696580375,
+   "hi": 4.643831636752959
+  },
+  "gain": {
+   "diff": 2.2666666666666666,
+   "t": 2.956618103979115,
+   "df": 58,
+   "p": 0.004492271659087997,
+   "d": 0.763395511853764,
+   "lo": 0.7320666142319252,
+   "hi": 3.801266719101408
+  },
+  "gain_t": 2.7333333333333334,
+  "gain_c": 0.4666666666666667
+ },
+ "risk": [
+  {
+   "asset": "Student records",
+   "threat": "Phishing of staff accounts",
+   "l0": 4,
+   "i0": 5,
+   "r0": 20,
+   "l1": 2,
+   "i1": 5,
+   "r1": 10,
+   "ctl": "Training, multi-factor login"
+  },
+  {
+   "asset": "Exam and grade system",
+   "threat": "Unauthorized change",
+   "l0": 2,
+   "i0": 5,
+   "r0": 10,
+   "l1": 1,
+   "i1": 5,
+   "r1": 5,
+   "ctl": "Least privilege, audit logs"
+  },
+  {
+   "asset": "Campus file server",
+   "threat": "Ransomware",
+   "l0": 3,
+   "i0": 5,
+   "r0": 15,
+   "l1": 2,
+   "i1": 3,
+   "r1": 6,
+   "ctl": "Patching, offline backups"
+  },
+  {
+   "asset": "Course website",
+   "threat": "Denial of service",
+   "l0": 3,
+   "i0": 3,
+   "r0": 9,
+   "l1": 2,
+   "i1": 3,
+   "r1": 6,
+   "ctl": "Traffic filtering, spare capacity"
+  },
+  {
+   "asset": "Staff laptops",
+   "threat": "Loss or theft",
+   "l0": 4,
+   "i0": 3,
+   "r0": 12,
+   "l1": 4,
+   "i1": 1,
+   "r1": 4,
+   "ctl": "Full-disk encryption"
+  }
+ ],
+ "risk_tot": [
+  66,
+  31
+ ]
+}
